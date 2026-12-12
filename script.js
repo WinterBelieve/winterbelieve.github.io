@@ -59,6 +59,15 @@ const sortCopy = {
   }
 };
 
+const frontiersArticle = {
+  year: 2026,
+  title: "Glioblastoma recurrence prediction model combining tumor and ventricular features",
+  authors: "Sheng-Po Yuan, Jiun-Lin Yan, Yu-Chung Wang, Kwei-Jay Lin, Pin-Yuan Chen",
+  venue: "Frontiers in Neuroscience · Brain Imaging Methods · Vol. 20",
+  doi: "10.3389/fnins.2026.1930273"
+};
+const frontiersAbstract = `https://www.frontiersin.org/journals/neuroscience/articles/${frontiersArticle.doi}/abstract`;
+
 const content = {
   zh: {
     pageTitle: "袁聖博 Daniel Yuan | 學術履歷",
@@ -81,12 +90,11 @@ const content = {
       tag: "學術個人網站",
       namePrimary: "袁聖博",
       nameSecondary: "Daniel Yuan",
-      title: "臨床醫學（理學）博士生",
+      title: "臨床醫學（理學）博士候選人",
       affiliation: "長庚大學｜醫學院臨床醫學研究所 / 智慧運算學院人工智慧研究所",
       primary: "查看學術成果",
       secondary: "聯絡方式",
       metrics: [
-        { value: "4", label: "學術成果（論文、Workshop、碩論）" },
         { value: "14+", label: "課程 TA 支援經驗" },
         { value: "2", label: "研究助理職務（校內與醫院）" }
       ]
@@ -94,7 +102,7 @@ const content = {
     about: {
       tag: "自我介紹",
       title: "研究背景與方向",
-      lead: "袁聖博目前為長庚大學臨床醫學研究所人工智慧組博士生，研究聚焦於腦部醫學影像與心臟超音波影像的人工智慧分析。曾從事膠質母細胞瘤復發樣態的預測研究；在心臟超音波影像方面，進行以自監督學習為核心的左心室分割模型開發。另外亦參與胃鏡與眼底鏡影像分析相關研究，累積跨模態醫學影像建模經驗。目前亦參與 Taiwan AICoE「邁向新世代前瞻人工智慧主題研究專案計畫（114 年度）」之「超越 Scaling 法則：一個以資料效率與可信賴為核心的模組化醫療視覺基礎模型架構」研究，關注資料效率、模型模組化與可信賴醫療人工智慧。"
+      lead: "袁聖博目前為長庚大學臨床醫學研究所人工智慧組博士候選人，研究聚焦於腦部醫學影像與心臟超音波影像的人工智慧分析。曾從事膠質母細胞瘤復發樣態的預測研究；在心臟超音波影像方面，進行以自監督學習為核心的左心室分割模型開發。另外亦參與胃鏡與眼底鏡影像分析相關研究，累積跨模態醫學影像建模經驗。目前亦參與 Taiwan AICoE「邁向新世代前瞻人工智慧主題研究專案計畫（114 年度）」之「超越 Scaling 法則：一個以資料效率與可信賴為核心的模組化醫療視覺基礎模型架構」研究，關注資料效率、模型模組化與可信賴醫療人工智慧。"
     },
     education: {
       tag: "學歷",
@@ -116,7 +124,7 @@ const content = {
           note: "2022/09 - 2024/07"
         },
         {
-          title: "臨床醫學（理學）博士生",
+          title: "臨床醫學（理學）博士候選人",
           subtitle: "長庚大學 臨床醫學研究所 人工智慧組博士班｜博士三年級",
           note: "2024/09 - 現今"
         }
@@ -161,10 +169,19 @@ const content = {
     },
     publications: {
       tag: "學術成果",
-      title: "論文、投稿與學術發表",
-      summary: "以時間軸瀏覽論文與學術發表；有文件的成果，可直接在網站中閱讀。",
+      metricLabel: "學術成果",
+      title: "期刊論文、研討會發表與學位論文",
+      summary: "依時間瀏覽研究成果，前往期刊網站閱讀摘要，或直接在本站閱讀論文與簡報。",
       items: [
         {
+          ...frontiersArticle,
+          kind: "代表作｜期刊論文",
+          role: "第一作者 · 已接受（2026/12/10）",
+          description: "分析 106 位膠質母細胞瘤患者的術前 MRI，結合腫瘤核心與腦室系統的影像組學特徵，預測腫瘤復發樣態。在內部五折交叉驗證中，合併兩類特徵的模型準確率為 96.55%，僅使用腫瘤特徵的模型為 93.38%。",
+          links: [{ label: `閱讀摘要 · DOI: ${frontiersArticle.doi}`, shortLabel: "閱讀摘要 ↗", href: frontiersAbstract }]
+        },
+        {
+          year: 2026,
           kind: "研討會論文｜口頭發表",
           title: "Cross-Dataset Comparison of Pretrained CV Backbones for Echocardiography Segmentation",
           venue: "IIAI AAI 2026 (SCAI 2026)｜日本",
@@ -173,6 +190,7 @@ const content = {
           links: []
         },
         {
+          year: 2025,
           kind: "工作坊口頭報告",
           title: "Self-Supervised Masked Autoencoders for High-Accuracy Left Ventricle Segmentation in Echocardiography",
           venue: "ACML 2025 Workshop - Medical AI Workshop: Making AI Safe and Healthy (MASH)",
@@ -183,6 +201,7 @@ const content = {
           ]
         },
         {
+          year: 2024,
           kind: "碩士論文",
           title: "使用全腦分割影像提升神經膠質瘤復發樣態預測準確度",
           venue: "長庚大學 碩士論文",
@@ -193,6 +212,7 @@ const content = {
           ]
         },
         {
+          year: 2024,
           kind: "研討會論文",
           title: "Application of Incremental Learning to Medical Image Segmentation of Glioblastoma Multiforme",
           venue: "NST2024",
@@ -279,12 +299,11 @@ const content = {
       tag: "Academic Profile",
       namePrimary: "Daniel Yuan",
       nameSecondary: "袁聖博",
-      title: "PhD Student in Clinical Medical Sciences",
+      title: "PhD Candidate in Clinical Medical Sciences",
       affiliation: "Chang Gung University | College of Medicine / College of Intelligent Computing",
       primary: "View Publications",
       secondary: "Contact",
       metrics: [
-        { value: "4", label: "Academic outputs (thesis, conference, workshop)" },
         { value: "14+", label: "Teaching assistant assignments" },
         { value: "2", label: "Research assistant positions" }
       ]
@@ -292,7 +311,7 @@ const content = {
     about: {
       tag: "About",
       title: "Background and Research Focus",
-      lead: "Sheng-Po Yuan is currently a PhD student in the Graduate Institute of Clinical Medical Sciences, Division of Artificial Intelligence, at Chang Gung University. His research focuses on AI-based analysis of brain medical imaging and cardiac ultrasound imaging. He has previously worked on predicting recurrence patterns of glioblastoma and on self-supervised left ventricle segmentation in echocardiography. He has also participated in gastroscopy and fundus imaging research, building cross-modality experience in medical image modeling. He is currently involved in the Taiwan AICoE Next-Generation Forward-Looking AI Thematic Research Program (2025 / ROC Year 114), contributing to the project “Beyond Scaling Laws: A Modular Medical Vision Foundation Model Architecture Centered on Data Efficiency and Trustworthiness,” with an emphasis on data-efficient, modular, and trustworthy medical AI."
+      lead: "Sheng-Po Yuan is currently a PhD candidate in the Graduate Institute of Clinical Medical Sciences, Division of Artificial Intelligence, at Chang Gung University. His research focuses on AI-based analysis of brain medical imaging and cardiac ultrasound imaging. He has previously worked on predicting recurrence patterns of glioblastoma and on self-supervised left ventricle segmentation in echocardiography. He has also participated in gastroscopy and fundus imaging research, building cross-modality experience in medical image modeling. He is currently involved in the Taiwan AICoE Next-Generation Forward-Looking AI Thematic Research Program (2025 / ROC Year 114), contributing to the project “Beyond Scaling Laws: A Modular Medical Vision Foundation Model Architecture Centered on Data Efficiency and Trustworthiness,” with an emphasis on data-efficient, modular, and trustworthy medical AI."
     },
     education: {
       tag: "Education",
@@ -314,7 +333,7 @@ const content = {
           note: "2022/09 - 2024/07"
         },
         {
-          title: "PhD Student in Clinical Medical Sciences",
+          title: "PhD Candidate in Clinical Medical Sciences",
           subtitle: "Graduate Institute of Clinical Medical Sciences, Division of Artificial Intelligence PhD Program | Year 3, Chang Gung University",
           note: "2024/09 - Present"
         }
@@ -359,10 +378,19 @@ const content = {
     },
     publications: {
       tag: "Publications",
-      title: "Thesis, Conference, and Workshop Outputs",
-      summary: "Explore theses, conference papers, and presentations by year. Available documents can be read within this website.",
+      metricLabel: "Academic outputs",
+      title: "Journal Articles, Conference Papers, Presentations and Theses",
+      summary: "Browse by year, read the abstract on the journal website, or view available papers and slides here.",
       items: [
         {
+          ...frontiersArticle,
+          kind: "Featured Work | Journal Article",
+          role: "First Author · Accepted 10 December 2026",
+          description: "We combined radiomic features from the tumor core and ventricular system on preoperative MRI scans of 106 patients with glioblastoma to predict recurrence patterns. In internal five-fold cross-validation, the combined model achieved 96.55% accuracy, compared with 93.38% for the tumor-only model.",
+          links: [{ label: `Read abstract · DOI: ${frontiersArticle.doi}`, shortLabel: "Read abstract ↗", href: frontiersAbstract }]
+        },
+        {
+          year: 2026,
           kind: "Conference Paper | Oral Presentation",
           title: "Cross-Dataset Comparison of Pretrained CV Backbones for Echocardiography Segmentation",
           venue: "IIAI AAI 2026 (SCAI 2026) | Japan",
@@ -371,6 +399,7 @@ const content = {
           links: []
         },
         {
+          year: 2025,
           kind: "Workshop Oral Presentation",
           title: "Self-Supervised Masked Autoencoders for High-Accuracy Left Ventricle Segmentation in Echocardiography",
           venue: "ACML 2025 Workshop - Medical AI Workshop: Making AI Safe and Healthy (MASH)",
@@ -381,6 +410,7 @@ const content = {
           ]
         },
         {
+          year: 2024,
           kind: "Master's Thesis",
           title: "Enhancing the Prediction Accuracy of Glioblastoma Recurrence Patterns Using Whole Brain Segmentation Images",
           venue: "Master's Thesis, Chang Gung University",
@@ -391,6 +421,7 @@ const content = {
           ]
         },
         {
+          year: 2024,
           kind: "Conference Paper",
           title: "Application of Incremental Learning to Medical Image Segmentation of Glioblastoma Multiforme",
           venue: "NST2024",
@@ -670,9 +701,10 @@ function renderDesign(lang, ui) {
   }
   const selected = document.getElementById("selected-publications");
   if (selected) {
-    selected.innerHTML = ui.publications.items.slice(0, 2).map((item, index) => {
+    selected.innerHTML = ui.publications.items.slice(0, 3).map((item) => {
       const link = item.links[0];
-      return `<article class="selected-item reveal"><span class="selected-year">${index === 0 ? "2026" : "2025"}</span><div><p class="paper-type">${escapeHtml(item.kind)}</p><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.venue)} · ${escapeHtml(item.role)}</p></div><a href="${escapeHtml(link ? link.href : "publications.html")}">${link ? copy.readWork : copy.viewWork}</a></article>`;
+      const action = link?.shortLabel ?? (link ? copy.readWork : copy.viewWork);
+      return `<article class="selected-item reveal"><span class="selected-year">${escapeHtml(item.year)}</span><div><p class="paper-type">${escapeHtml(item.kind)}</p><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.venue)} · ${escapeHtml(item.role)}</p></div><a href="${escapeHtml(link ? link.href : "publications.html")}">${escapeHtml(action)}</a></article>`;
     }).join("");
   }
   const journeys = document.getElementById("journey-links");
@@ -873,6 +905,7 @@ function renderPublications(items) {
           <h3 class="paper-title">${escapeHtml(item.title)}</h3>
         </div>
         <p class="paper-type">${escapeHtml(item.kind)}</p>
+        ${item.authors ? `<p class="item-sub">${escapeHtml(item.authors)}</p>` : ""}
         <p class="item-sub">${escapeHtml(item.venue)}</p>
         <p class="item-note">${escapeHtml(item.role)}</p>
         ${item.description ? `<p class="paper-description">${escapeHtml(item.description)}</p>` : ""}
@@ -1081,7 +1114,10 @@ function renderSite(lang) {
   setText("hero-affiliation", ui.hero.affiliation);
   setText("hero-primary", ui.hero.primary);
   setText("hero-secondary", ui.hero.secondary);
-  renderMetrics(ui.hero.metrics);
+  renderMetrics([
+    { value: ui.publications.items.length, label: ui.publications.metricLabel },
+    ...ui.hero.metrics
+  ]);
 
   setText("about-tag", ui.about.tag);
   setText("about-title", ui.about.title);
