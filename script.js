@@ -102,7 +102,11 @@ const content = {
     about: {
       tag: "自我介紹",
       title: "研究背景與方向",
-      lead: "袁聖博目前為長庚大學臨床醫學研究所人工智慧組博士候選人，研究聚焦於腦部醫學影像與心臟超音波影像的人工智慧分析。曾從事膠質母細胞瘤復發樣態的預測研究；在心臟超音波影像方面，進行以自監督學習為核心的左心室分割模型開發。另外亦參與胃鏡與眼底鏡影像分析相關研究，累積跨模態醫學影像建模經驗。目前亦參與 Taiwan AICoE「邁向新世代前瞻人工智慧主題研究專案計畫（114 年度）」之「超越 Scaling 法則：一個以資料效率與可信賴為核心的模組化醫療視覺基礎模型架構」研究，關注資料效率、模型模組化與可信賴醫療人工智慧。"
+      paragraphs: [
+        "袁聖博目前為長庚大學臨床醫學研究所人工智慧組博士候選人，研究聚焦於腦部醫學影像與心臟超音波影像的人工智慧分析。",
+        "曾從事膠質母細胞瘤復發樣態的預測研究；在心臟超音波影像方面，進行以自監督學習為核心的左心室分割模型開發。另外亦參與胃鏡與眼底鏡影像分析相關研究，累積跨模態醫學影像建模經驗。",
+        "目前亦參與 Taiwan AICoE「邁向新世代前瞻人工智慧主題研究專案計畫（114 年度）」之「超越 Scaling 法則：一個以資料效率與可信賴為核心的模組化醫療視覺基礎模型架構」研究，關注資料效率、模型模組化與可信賴醫療人工智慧。"
+      ]
     },
     education: {
       tag: "學歷",
@@ -311,7 +315,11 @@ const content = {
     about: {
       tag: "About",
       title: "Background and Research Focus",
-      lead: "Sheng-Po Yuan is currently a PhD candidate in the Graduate Institute of Clinical Medical Sciences, Division of Artificial Intelligence, at Chang Gung University. His research focuses on AI-based analysis of brain medical imaging and cardiac ultrasound imaging. He has previously worked on predicting recurrence patterns of glioblastoma and on self-supervised left ventricle segmentation in echocardiography. He has also participated in gastroscopy and fundus imaging research, building cross-modality experience in medical image modeling. He is currently involved in the Taiwan AICoE Next-Generation Forward-Looking AI Thematic Research Program (2025 / ROC Year 114), contributing to the project “Beyond Scaling Laws: A Modular Medical Vision Foundation Model Architecture Centered on Data Efficiency and Trustworthiness,” with an emphasis on data-efficient, modular, and trustworthy medical AI."
+      paragraphs: [
+        "Sheng-Po Yuan is currently a PhD candidate in the Graduate Institute of Clinical Medical Sciences, Division of Artificial Intelligence, at Chang Gung University. His research focuses on AI-based analysis of brain medical imaging and cardiac ultrasound imaging.",
+        "He has previously worked on predicting recurrence patterns of glioblastoma and on self-supervised left ventricle segmentation in echocardiography. He has also participated in gastroscopy and fundus imaging research, building cross-modality experience in medical image modeling.",
+        "He is currently involved in the Taiwan AICoE Next-Generation Forward-Looking AI Thematic Research Program (2025 / ROC Year 114), contributing to the project “Beyond Scaling Laws: A Modular Medical Vision Foundation Model Architecture Centered on Data Efficiency and Trustworthiness,” with an emphasis on data-efficient, modular, and trustworthy medical AI."
+      ]
     },
     education: {
       tag: "Education",
@@ -436,7 +444,7 @@ const content = {
     teaching: {
       tag: "Teaching",
       title: "Teaching Assistant Experience",
-      summary: "Since the first semester of my master's program, I have continuously served as a TA in AI, medical, and interdisciplinary courses.",
+      summary: "Since the second semester of my master's program, I have served as a TA in AI, medical, and interdisciplinary courses.",
       instructorLabel: "Instructor",
       items: [
         { term: "M.S. Year 1 Spring", course: "Data Mining", audience: "AI Program, Junior Undergraduate", instructor: "Prof. Von-Wun Soo" },
@@ -492,29 +500,32 @@ const content = {
 const designCopy = {
   zh: {
     skip: "跳至主要內容",
+    aboutLink: "關於我",
+    scrollHint: "往下探索",
+    focusHint: "拖曳或使用方向鍵調整視角",
+    meetOwl: "近看貓頭鷹",
+    exitOwl: "返回首頁",
+    play: "播放動畫",
+    pause: "暫停動畫",
     brandSubtitle: "醫學影像・人工智慧",
     heroProgram: "長庚大學 · 臨床醫學研究所人工智慧組博士班 · 博士三年級",
     heroDeck: "研究腦部 MRI 與心臟超音波影像，<br>關注影像分割、自監督學習與跨資料集模型評估。",
     heroContact: "聯絡我 ↗",
     heroScroll: "往下探索 ↓",
-    profileBandTitle: "研究領域",
-    profileBandHint: "Medical Imaging & AI",
-    profileBandTopics: "腦部 MRI · 心臟超音波 · 資料效率與可信賴 AI",
-    currentWorkLabel: "目前的研究連結",
-    aboutAside: "長庚大學<br>長庚醫院心臟內科<br>Taiwan AICoE 研究計畫",
-    researchTitle: "研究主題與進行中的工作",
-    researchDeck: "從腦部影像到心臟超音波，連結過去的研究與目前關注的問題。",
-    datasetDisclaimer: "下列醫學影像各取自一位公開資料集個案，僅用於介紹影像模態，並非本人蒐集的影像或模型預測結果。",
+    currentWorkLabel: "研究單位與計畫",
+    affiliations: ["長庚醫院心臟內科", "Taiwan AICoE 研究計畫"],
+    researchTitle: "研究主題",
+    datasetDisclaimer: "腦部 MRI 與心臟超音波各取自公開資料集的一位個案，僅作為影像範例，並非本人蒐集的影像或模型預測結果。",
     datasetSourcesTitle: "公開影像範例：來源、處理與授權",
     sourceLinks: "資料來源",
     sourceCitation: "資料與論文引用",
     provenanceLink: "完整引用與處理紀錄",
-    selectedTitle: "研究，留下的足跡",
+    selectedTitle: "精選學術成果",
     allPublications: "所有學術成果 ↗",
     readWork: "閱讀成果 ↗",
     viewWork: "成果資訊 ↗",
-    journeyTitle: "持續累積，也持續探索",
-    connectTitle: "讓交流，開啟下一個想法。",
+    journeyTitle: "研究之外",
+    connectTitle: "歡迎交流研究與教學經驗",
     connectAction: "與我聯絡 ↗",
     footerNote: "以人工智慧探索醫學影像，持續學習，連結研究與臨床。",
     footerExplore: "探索網站",
@@ -527,41 +538,44 @@ const designCopy = {
     menuOpen: "開啟選單",
     menuClose: "關閉選單",
     research: [
-      { dataset: "brain", title: "腦部 MRI", label: "BRAIN MRI", description: "曾從事膠質母細胞瘤復發樣態預測。碩士研究以全腦分割影像為基礎，另在 NST 2024 探討增量學習於腦腫瘤影像分割的應用。", topics: ["全腦分割與復發樣態預測", "增量學習與腦腫瘤分割"], href: "viewer.html?doc=thesis", linkLabel: "閱讀碩士論文 ↗" },
-      { dataset: "echo", title: "心臟超音波", label: "ECHOCARDIOGRAPHY", description: "進行自監督學習的左心室分割模型開發，並比較預訓練電腦視覺骨幹於不同心臟超音波資料集上的分割表現。", topics: ["自監督遮罩自編碼器（MAE）", "跨資料集模型評估"], href: "viewer.html?doc=acml2025", linkLabel: "閱讀 Workshop 簡報 ↗" },
-      { title: "可信賴醫療 AI", label: "TAIWAN AICOE · 114 年度", description: "參與「超越 Scaling 法則：一個以資料效率與可信賴為核心的模組化醫療視覺基礎模型架構」研究計畫，關注醫療視覺模型的資料效率、模組化與可信賴性。", topics: ["資料效率與模組化設計", "可信賴醫療視覺基礎模型"], href: "experience.html", linkLabel: "查看研究計畫與經歷 ↗", figureTitle: "Beyond<br>Scaling Laws", figureTopics: ["資料效率", "模組化", "可信賴"], caption: "研究計畫主題，不代表已完成的模型架構。" }
+      { dataset: "brain", title: "腦部 MRI", description: "曾從事膠質母細胞瘤復發樣態預測。碩士研究以全腦分割影像為基礎，另在 NST 2024 探討增量學習於腦腫瘤影像分割的應用。", href: "viewer.html?doc=thesis", linkLabel: "閱讀碩士論文 ↗" },
+      { dataset: "echo", title: "心臟超音波", description: "以自監督遮罩自編碼器（MAE）開發左心室分割模型，並比較預訓練電腦視覺骨幹於不同心臟超音波資料集上的分割表現。", href: "viewer.html?doc=acml2025", linkLabel: "閱讀 Workshop 簡報 ↗" },
+      { title: "可信賴醫療 AI", description: "參與「超越 Scaling 法則：一個以資料效率與可信賴為核心的模組化醫療視覺基礎模型架構」研究計畫，關注醫療視覺模型的資料效率、模組化與可信賴性。", href: "experience.html", linkLabel: "查看研究計畫與經歷 ↗", figureTitle: "Beyond<br>Scaling Laws", figureTopics: ["資料效率", "模組化", "可信賴"], caption: "研究計畫主題，不代表已完成的模型架構。" }
     ],
     journeys: [
       { key: "education", label: "ACADEMIC JOURNEY", description: "從電子、電機，到人工智慧與臨床醫學。" },
-      { key: "teaching", label: "LEARNING TOGETHER", description: "在跨領域課程中，協助學習，也持續學習。" },
+      { key: "teaching", label: "LEARNING TOGETHER", description: "從資料探勘到醫學影像處理的助教經驗。" },
       { key: "activities", label: "BEYOND THE LAB", description: "音樂、運動與社群，研究以外的探索。" }
     ]
   },
   en: {
     skip: "Skip to main content",
+    aboutLink: "About me",
+    scrollHint: "Scroll to explore",
+    focusHint: "Drag or use the arrow keys to look around",
+    meetOwl: "Meet the owl",
+    exitOwl: "Back to profile",
+    play: "Play animation",
+    pause: "Pause animation",
     brandSubtitle: "Medical imaging & AI",
     heroProgram: "Chang Gung University · Graduate Institute of Clinical Medical Sciences, Division of Artificial Intelligence · PhD Year 3",
     heroDeck: "Brain MRI and echocardiography research,<br>with a focus on segmentation, self-supervised learning, and cross-dataset evaluation.",
     heroContact: "Get in touch ↗",
     heroScroll: "Explore below ↓",
-    profileBandTitle: "Research Focus",
-    profileBandHint: "Medical Imaging & AI",
-    profileBandTopics: "Brain MRI · Echocardiography · Data-efficient, trustworthy AI",
-    currentWorkLabel: "Research Connections",
-    aboutAside: "Chang Gung University<br>Cardiology, Chang Gung Memorial Hospital<br>Taiwan AICoE project",
-    researchTitle: "Research Topics & Current Work",
-    researchDeck: "Connecting previous work in brain imaging with current questions in echocardiography and medical AI.",
+    currentWorkLabel: "Affiliations & projects",
+    affiliations: ["Cardiology, Chang Gung Memorial Hospital", "Taiwan AICoE project"],
+    researchTitle: "Medical Imaging & AI",
     datasetDisclaimer: "Each medical image shows one de-identified public dataset case, illustrating the imaging modality only. These are not images acquired by me or predictions from my models.",
     datasetSourcesTitle: "Public image examples: sources, processing & licenses",
     sourceLinks: "Dataset source",
     sourceCitation: "Data & publication citation",
     provenanceLink: "Full attribution & processing record",
-    selectedTitle: "Research, in progress and in print.",
+    selectedTitle: "Papers & Presentations",
     allPublications: "All publications ↗",
     readWork: "Read work ↗",
     viewWork: "View details ↗",
-    journeyTitle: "Always learning. Always exploring.",
-    connectTitle: "A conversation can start a new idea.",
+    journeyTitle: "Academic & Campus Life",
+    connectTitle: "Let's talk about research and teaching.",
     connectAction: "Get in touch ↗",
     footerNote: "Exploring medical images with AI, connecting research, learning, and clinical practice.",
     footerExplore: "Explore",
@@ -574,13 +588,13 @@ const designCopy = {
     menuOpen: "Open navigation",
     menuClose: "Close navigation",
     research: [
-      { dataset: "brain", title: "Brain MRI", label: "BRAIN MRI", description: "Previous work on glioblastoma recurrence pattern prediction using whole-brain segmentation images, alongside an NST 2024 study of incremental learning for brain tumor image segmentation.", topics: ["Whole-brain segmentation and recurrence patterns", "Incremental learning for tumor segmentation"], href: "viewer.html?doc=thesis", linkLabel: "Read master's thesis ↗" },
-      { dataset: "echo", title: "Echocardiography", label: "CARDIAC ULTRASOUND", description: "Developing self-supervised left ventricle segmentation models and comparing pretrained computer vision backbones across echocardiography datasets.", topics: ["Self-supervised masked autoencoders (MAE)", "Cross-dataset model evaluation"], href: "viewer.html?doc=acml2025", linkLabel: "Read workshop slides ↗" },
-      { title: "Trustworthy medical AI", label: "TAIWAN AICOE · 2025", description: "Participation in the project Beyond Scaling Laws: A Modular Medical Vision Foundation Model Architecture Centered on Data Efficiency and Trustworthiness, focusing on these three themes in medical vision.", topics: ["Data efficiency and modular design", "Trustworthy medical vision foundation models"], href: "experience.html", linkLabel: "View project & experience ↗", figureTitle: "Beyond<br>Scaling Laws", figureTopics: ["Data efficiency", "Modularity", "Trustworthiness"], caption: "Project themes, not a completed model architecture." }
+      { dataset: "brain", title: "Brain MRI", description: "Previous work on glioblastoma recurrence pattern prediction using whole-brain segmentation images, alongside an NST 2024 study of incremental learning for brain tumor image segmentation.", href: "viewer.html?doc=thesis", linkLabel: "Read master's thesis ↗" },
+      { dataset: "echo", title: "Echocardiography", description: "Using self-supervised masked autoencoders (MAE) for left ventricle segmentation and comparing pretrained computer vision backbones across echocardiography datasets.", href: "viewer.html?doc=acml2025", linkLabel: "Read workshop slides ↗" },
+      { title: "Trustworthy medical AI", description: "Participation in the project Beyond Scaling Laws: A Modular Medical Vision Foundation Model Architecture Centered on Data Efficiency and Trustworthiness, focusing on these three themes in medical vision.", href: "experience.html", linkLabel: "View project & experience ↗", figureTitle: "Beyond<br>Scaling Laws", figureTopics: ["Data efficiency", "Modularity", "Trustworthiness"], caption: "Project themes, not a completed model architecture." }
     ],
     journeys: [
       { key: "education", label: "ACADEMIC JOURNEY", description: "From electronics and electrical engineering to AI and clinical medical sciences." },
-      { key: "teaching", label: "LEARNING TOGETHER", description: "Supporting interdisciplinary courses, and learning alongside students." },
+      { key: "teaching", label: "LEARNING TOGETHER", description: "Teaching assistantships from data mining to medical image processing." },
       { key: "activities", label: "BEYOND THE LAB", description: "Music, sports, and communities: exploring life beyond research." }
     ]
   }
@@ -671,6 +685,14 @@ function renderDatasetSources(lang, copy) {
 
 function renderDesign(lang, ui) {
   const copy = designCopy[lang];
+  const labels = {
+    zh: ["主選單", "頁尾導覽", "語言", "袁聖博 首頁"],
+    en: ["Main navigation", "Footer", "Language", "Daniel Yuan home"],
+    ja: ["メインメニュー", "フッターナビゲーション", "言語", "袁聖博 ホーム"]
+  }[lang];
+  [".nav", ".footer-nav", ".lang-switch", ".brand"].forEach((selector, index) => {
+    document.querySelector(selector)?.setAttribute("aria-label", labels[index]);
+  });
   document.querySelectorAll("[data-copy]").forEach((element) => {
     const value = copy[element.dataset.copy];
     if (typeof value === "string") {
@@ -692,8 +714,8 @@ function renderDesign(lang, ui) {
     research.innerHTML = copy.research.map((item) => `
       <article class="research-card reveal">
         ${renderResearchFigure(item, lang)}
-        <h3>${escapeHtml(item.title)}</h3><p class="research-label">${escapeHtml(item.label)}</p><p class="research-description">${escapeHtml(item.description)}</p>
-        <ul class="research-topics">${item.topics.map((topic) => `<li>${escapeHtml(topic)}</li>`).join("")}</ul>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p class="research-description">${escapeHtml(item.description)}</p>
         <a class="text-link research-link" href="${item.href}">${escapeHtml(item.linkLabel)}</a>
       </article>
     `).join("");
@@ -704,7 +726,17 @@ function renderDesign(lang, ui) {
     selected.innerHTML = ui.publications.items.slice(0, 3).map((item) => {
       const link = item.links[0];
       const action = link?.shortLabel ?? (link ? copy.readWork : copy.viewWork);
-      return `<article class="selected-item reveal"><span class="selected-year">${escapeHtml(item.year)}</span><div><p class="paper-type">${escapeHtml(item.kind)}</p><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.venue)} · ${escapeHtml(item.role)}</p></div><a href="${escapeHtml(link ? link.href : "publications.html")}">${escapeHtml(action)}</a></article>`;
+      const year = `<span class="selected-year">${escapeHtml(item.year)}</span>`;
+      const featured = item.doi === frontiersArticle.doi;
+      return `<article class="selected-item reveal${featured ? " featured-paper" : ""}">
+        ${featured ? "" : year}
+        <div>
+          <p class="paper-type">${featured ? year : ""}${escapeHtml(item.kind)}</p>
+          <h3 lang="en">${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.venue)}${featured ? "<br>" : " · "}${escapeHtml(item.role)}</p>
+        </div>
+        <a href="${escapeHtml(link ? link.href : "publications.html")}">${escapeHtml(action)}</a>
+      </article>`;
     }).join("");
   }
   const journeys = document.getElementById("journey-links");
@@ -1021,10 +1053,10 @@ function setupRevealObserver() {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { rootMargin: "85px 0px", threshold: 0 });
 
   document.querySelectorAll(".reveal").forEach((node, index) => {
-    node.style.transitionDelay = `${Math.min(index * 24, 260)}ms`;
+    node.style.transitionDelay = `${(index % 3) * 48}ms`;
     revealObserver.observe(node);
   });
 }
@@ -1090,7 +1122,7 @@ function renderSite(lang) {
     : "about";
 
   body.dataset.lang = lang;
-  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
   document.title = resolvePageTitle(ui, pageKey);
 
   setText("intro-kicker", ui.intro.kicker);
@@ -1111,7 +1143,6 @@ function renderSite(lang) {
   setText("hero-name-zh", ui.hero.namePrimary);
   setText("hero-name-en", ui.hero.nameSecondary);
   setText("hero-title", ui.hero.title);
-  setText("hero-affiliation", ui.hero.affiliation);
   setText("hero-primary", ui.hero.primary);
   setText("hero-secondary", ui.hero.secondary);
   renderMetrics([
@@ -1121,7 +1152,14 @@ function renderSite(lang) {
 
   setText("about-tag", ui.about.tag);
   setText("about-title", ui.about.title);
-  setText("about-lead", ui.about.lead);
+  const bio = document.getElementById("about-lead");
+  if (bio) {
+    bio.innerHTML = ui.about.paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join("");
+    const [university, colleges] = ui.hero.affiliation.split(/\s*[|｜]\s*/);
+    document.getElementById("affiliations").innerHTML =
+      `<li>${escapeHtml(university)}<small>${escapeHtml(colleges).replace(" / ", "<br>")}</small></li>` +
+      designCopy[lang].affiliations.map(text => `<li>${escapeHtml(text)}</li>`).join("");
+  }
 
   setText("education-tag", ui.education.tag);
   setText("education-title", ui.education.title);
@@ -1160,6 +1198,7 @@ function renderSite(lang) {
   const year = String(new Date().getFullYear());
   setText("footer-text", ui.footer.replace("{year}", year));
   renderDesign(lang, ui);
+  renderChapters(lang, ui);
 
   setLanguageButtons(lang);
   updateThemeButtons(lang);
@@ -1173,14 +1212,16 @@ function renderSite(lang) {
 
 function detectInitialLanguage() {
   const saved = getStoredValue(LANG_KEY);
-  if (saved === "zh" || saved === "en") {
+  if (saved === "zh" || saved === "en" || saved === "ja") {
     return saved;
   }
 
   const browserLanguage = (navigator.language || "").toLowerCase();
+  if (browserLanguage.startsWith("ja")) return "ja";
   return browserLanguage.startsWith("zh") ? "zh" : "en";
 }
 
+registerJapanese({ content, designCopy, themeCopy, sortCopy, datasetExamples });
 let currentLanguage = detectInitialLanguage();
 renderSite(currentLanguage);
 

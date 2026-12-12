@@ -285,7 +285,7 @@ body.is-viewer-expanded { overflow: hidden; }
 .pdf-reader::backdrop { background: var(--bg); }
 .pdf-reader.is-expanded .pdf-toolbar { margin: 0; }
 .pdf-reader.is-expanded .doc-shell { width: 100%; min-height: 0; height: 100%; overflow: auto; overscroll-behavior: contain; opacity: 1; transform: none; transition: none; }
-.pdf-reader.is-expanded .pdf-stage { min-height: 100%; align-content: start; }
+.pdf-reader.is-expanded .pdf-stage { min-height: 100%; align-content: safe center; }
 .pdf-reader.is-expanded.is-fit-page .pdf-stage { height: 100%; min-height: 0; align-content: center; }
 .pdf-reader.is-expanded .pdf-controls { margin: 0; }
 .pdf-reader.is-expanded .btn:hover { transform: none; }

@@ -34,7 +34,33 @@ const VIEWER_DOCS = {
   }
 };
 
+VIEWER_DOCS.nst2024.ja = { title: VIEWER_DOCS.nst2024.en.title, meta: "学会論文・筆頭著者" };
+VIEWER_DOCS.acml2025.ja = { title: VIEWER_DOCS.acml2025.en.title, meta: "ワークショップ口頭発表・筆頭著者" };
+VIEWER_DOCS.thesis.ja = { title: VIEWER_DOCS.thesis.zh.title, meta: "修士論文" };
+
 const VIEWER_UI = {
+  ja: {
+    tag: "資料閲覧",
+    back: "研究業績へ戻る",
+    prev: "前へ",
+    next: "次へ",
+    fullscreen: "全画面",
+    exitFullscreen: "全画面を終了",
+    fullscreenHint: "全画面で表示",
+    exitFullscreenHint: "全画面を終了（Esc）",
+    fitPage: "ページ全体",
+    fitWidth: "幅に合わせる",
+    fitPageHint: "縦横比を保ってページ全体を表示",
+    fitWidthHint: "画面の幅に合わせて表示",
+    reader: "資料の閲覧エリア",
+    pagination: "ページ操作",
+    jumpLabel: "ページ番号",
+    jumpButton: "移動",
+    invalidPage: (total) => `1～${total}の整数を入力してください。`,
+    loading: "資料を読み込んでいます…",
+    error: "読み込みに失敗しました。通信環境を確認してページを再読み込みしてください。",
+    page: (current, total) => `${current} / ${total} ページ`
+  },
   zh: {
     tag: "文件檢視",
     back: "返回學術成果",
@@ -102,17 +128,7 @@ const viewerState = {
 };
 
 function readViewerLang() {
-  try {
-    const saved = window.localStorage.getItem("daniel_site_lang");
-    if (saved === "zh" || saved === "en") {
-      return saved;
-    }
-  } catch {
-    // Ignore storage errors.
-  }
-
-  const htmlLang = (document.documentElement.lang || "zh-Hant").toLowerCase();
-  return htmlLang.startsWith("en") ? "en" : "zh";
+  return document.body.dataset.lang || "zh";
 }
 
 function getUiByLang(lang) {
