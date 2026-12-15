@@ -28,6 +28,7 @@ const themeCopy = {
 
 const PAGE_KEYS = [
   "about",
+  "research",
   "education",
   "experience",
   "publications",
@@ -60,6 +61,7 @@ const sortCopy = {
 };
 
 const frontiersArticle = {
+  id: "frontiers2026",
   year: 2026,
   title: "Glioblastoma recurrence prediction model combining tumor and ventricular features",
   authors: "Sheng-Po Yuan, Jiun-Lin Yan, Yu-Chung Wang, Kwei-Jay Lin, Pin-Yuan Chen",
@@ -79,6 +81,7 @@ const content = {
     },
     nav: {
       about: "首頁",
+      research: "研究旅程",
       education: "學歷",
       experience: "經歷",
       publications: "學術成果",
@@ -139,6 +142,7 @@ const content = {
       title: "研究與實務經驗",
       items: [
         {
+          id: "aicoe",
           title: "Taiwan AICoE 研究計畫",
           period: "邁向新世代前瞻人工智慧主題研究專案計畫（114 年度）",
           points: [
@@ -185,6 +189,7 @@ const content = {
           links: [{ label: `閱讀摘要 · DOI: ${frontiersArticle.doi}`, shortLabel: "閱讀摘要 ↗", href: frontiersAbstract }]
         },
         {
+          id: "iiai2026",
           year: 2026,
           kind: "研討會論文｜口頭發表",
           title: "Cross-Dataset Comparison of Pretrained CV Backbones for Echocardiography Segmentation",
@@ -194,6 +199,7 @@ const content = {
           links: []
         },
         {
+          id: "acml2025",
           year: 2025,
           kind: "工作坊口頭報告",
           title: "Self-Supervised Masked Autoencoders for High-Accuracy Left Ventricle Segmentation in Echocardiography",
@@ -205,6 +211,7 @@ const content = {
           ]
         },
         {
+          id: "thesis",
           year: 2024,
           kind: "碩士論文",
           title: "使用全腦分割影像提升神經膠質瘤復發樣態預測準確度",
@@ -216,6 +223,7 @@ const content = {
           ]
         },
         {
+          id: "nst2024",
           year: 2024,
           kind: "研討會論文",
           title: "Application of Incremental Learning to Medical Image Segmentation of Glioblastoma Multiforme",
@@ -292,6 +300,7 @@ const content = {
     },
     nav: {
       about: "Home",
+      research: "Research",
       education: "Education",
       experience: "Experience",
       publications: "Publications",
@@ -352,6 +361,7 @@ const content = {
       title: "Research and Practical Experience",
       items: [
         {
+          id: "aicoe",
           title: "Taiwan AICoE Research Project",
           period: "Next-Generation Forward-Looking AI Thematic Research Program (2025 / ROC Year 114)",
           points: [
@@ -398,6 +408,7 @@ const content = {
           links: [{ label: `Read abstract · DOI: ${frontiersArticle.doi}`, shortLabel: "Read abstract ↗", href: frontiersAbstract }]
         },
         {
+          id: "iiai2026",
           year: 2026,
           kind: "Conference Paper | Oral Presentation",
           title: "Cross-Dataset Comparison of Pretrained CV Backbones for Echocardiography Segmentation",
@@ -407,6 +418,7 @@ const content = {
           links: []
         },
         {
+          id: "acml2025",
           year: 2025,
           kind: "Workshop Oral Presentation",
           title: "Self-Supervised Masked Autoencoders for High-Accuracy Left Ventricle Segmentation in Echocardiography",
@@ -418,6 +430,7 @@ const content = {
           ]
         },
         {
+          id: "thesis",
           year: 2024,
           kind: "Master's Thesis",
           title: "Enhancing the Prediction Accuracy of Glioblastoma Recurrence Patterns Using Whole Brain Segmentation Images",
@@ -429,6 +442,7 @@ const content = {
           ]
         },
         {
+          id: "nst2024",
           year: 2024,
           kind: "Conference Paper",
           title: "Application of Incremental Learning to Medical Image Segmentation of Glioblastoma Multiforme",
@@ -515,6 +529,7 @@ const designCopy = {
     currentWorkLabel: "研究單位與計畫",
     affiliations: ["長庚醫院心臟內科", "Taiwan AICoE 研究計畫"],
     researchTitle: "研究主題",
+    exploreResearch: "探索研究旅程 →",
     datasetDisclaimer: "腦部 MRI 與心臟超音波各取自公開資料集的一位個案，僅作為影像範例，並非本人蒐集的影像或模型預測結果。",
     datasetSourcesTitle: "公開影像範例：來源、處理與授權",
     sourceLinks: "資料來源",
@@ -565,6 +580,7 @@ const designCopy = {
     currentWorkLabel: "Affiliations & projects",
     affiliations: ["Cardiology, Chang Gung Memorial Hospital", "Taiwan AICoE project"],
     researchTitle: "Medical Imaging & AI",
+    exploreResearch: "Explore the research journey →",
     datasetDisclaimer: "Each medical image shows one de-identified public dataset case, illustrating the imaging modality only. These are not images acquired by me or predictions from my models.",
     datasetSourcesTitle: "Public image examples: sources, processing & licenses",
     sourceLinks: "Dataset source",
@@ -903,7 +919,7 @@ function renderExperience(items) {
   }
 
   container.innerHTML = items.map((item) => `
-    <article class="timeline-item reveal">
+    <article class="timeline-item reveal"${item.id ? ` id="${escapeHtml(item.id)}"` : ""}>
       <div class="item-top">
         <h3>${escapeHtml(item.title)}</h3>
       </div>
@@ -932,7 +948,7 @@ function renderPublications(items) {
       : "";
 
     return `
-      <article class="timeline-item reveal">
+      <article class="timeline-item reveal" id="${escapeHtml(item.id)}">
         <div class="item-top">
           <h3 class="paper-title">${escapeHtml(item.title)}</h3>
         </div>
@@ -1130,13 +1146,7 @@ function renderSite(lang) {
   setText("intro-copy", ui.intro.copy);
   setText("enter-btn", ui.intro.enter);
 
-  setText("nav-about", ui.nav.about);
-  setText("nav-education", ui.nav.education);
-  setText("nav-experience", ui.nav.experience);
-  setText("nav-publications", ui.nav.publications);
-  setText("nav-teaching", ui.nav.teaching);
-  setText("nav-activities", ui.nav.activities);
-  setText("nav-contact", ui.nav.contact);
+  PAGE_KEYS.forEach(key => setText(`nav-${key}`, ui.nav[key]));
   updateActiveNav(pageKey);
 
   setText("hero-tag", ui.hero.tag);
@@ -1199,6 +1209,7 @@ function renderSite(lang) {
   setText("footer-text", ui.footer.replace("{year}", year));
   renderDesign(lang, ui);
   renderChapters(lang, ui);
+  if (pageKey === "research") renderResearchJourney(lang, ui);
 
   setLanguageButtons(lang);
   updateThemeButtons(lang);

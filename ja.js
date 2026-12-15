@@ -9,29 +9,29 @@ function registerJapanese({ content, designCopy, themeCopy, sortCopy, datasetExa
   const lin = "林桂傑 講座教授";
   const joint = "AI学科修士課程・臨床医学研究所AI専攻博士課程";
   const aiPhD = "臨床医学研究所AI専攻博士課程";
-  const thesisTitle = content.zh.publications.items.find(item => item.links.some(link => link.href === "viewer.html?doc=thesis"))?.title;
+  const thesisTitle = content.zh.publications.items.find(item => item.id === "thesis")?.title;
   // Share bibliographic metadata and links with the other editions.
   const translations = {
-    "10.3389/fnins.2026.1930273": {
+    frontiers2026: {
       kind: "代表論文｜学術誌", role: "筆頭著者 · 2026年12月10日受理",
       description: "膠芽腫患者106名の術前MRIから、腫瘍の中心部と脳室系のラジオミクス特徴量を抽出し、再発パターンを予測しました。内部5分割交差検証での正解率は、両方の特徴量を用いたモデルで96.55%、腫瘍の特徴量のみを用いたモデルで93.38%でした。",
       label: "抄録を読む", shortLabel: "抄録を読む ↗"
     },
-    "IIAI AAI 2026 (SCAI 2026) | Japan": {
+    iiai2026: {
       kind: "国際会議論文｜口頭発表", venue: "IIAI AAI 2026 (SCAI 2026)｜日本", role: "筆頭著者・口頭発表",
       description: "複数の心エコー画像データセットを用いて、事前学習済みの画像認識バックボーンによるセグメンテーション性能を比較しました。"
     },
-    "viewer.html?doc=acml2025": {
+    acml2025: {
       kind: "ワークショップ｜口頭発表", role: "筆頭著者・口頭発表",
       description: "自己教師あり学習の手法であるマスク付きオートエンコーダを用いて、心エコー画像から左心室を抽出するモデルを開発しました。",
       label: "発表スライドを見る"
     },
-    "viewer.html?doc=thesis": {
+    thesis: {
       kind: "修士論文", title: thesisTitle, venue: "長庚大学", role: "修士論文",
       description: "脳MRIの全脳セグメンテーション画像を利用し、神経膠腫の再発パターンの予測精度を高める方法を検討しました。",
       label: "修士論文を読む"
     },
-    "viewer.html?doc=nst2024": {
+    nst2024: {
       kind: "学会論文", role: "筆頭著者", description: "膠芽腫の医用画像セグメンテーションに対する増分学習の応用を検討しました。",
       label: "論文を読む"
     }
@@ -39,7 +39,7 @@ function registerJapanese({ content, designCopy, themeCopy, sortCopy, datasetExa
   content.ja = {
     pageTitle: "袁聖博 Daniel Yuan | 研究者プロフィール",
     intro: { kicker: "Academic Portfolio", title: "袁聖博 Daniel Yuan", copy: "研究者プロフィールへようこそ。\n表示言語をお選びください。", enter: "サイトに入る" },
-    nav: { about: "ホーム", education: "学歴", experience: "経歴", publications: "研究業績", teaching: "教育活動", activities: "課外活動", contact: "連絡先" },
+    nav: { about: "ホーム", research: "研究の歩み", education: "学歴", experience: "経歴", publications: "研究業績", teaching: "教育活動", activities: "課外活動", contact: "連絡先" },
     hero: {
       tag: "研究者プロフィール", namePrimary: "袁聖博", nameSecondary: "Daniel Yuan",
       title: "臨床医学（理学）博士候補生",
@@ -70,7 +70,7 @@ function registerJapanese({ content, designCopy, themeCopy, sortCopy, datasetExa
     experience: {
       tag: "経歴", title: "研究プロジェクトと実務経験",
       items: [
-        { title: "Taiwan AICoE 研究プロジェクト", period: "次世代先端人工知能研究プログラム（2025年度）", points: ["研究課題：" + project] },
+        { id: "aicoe", title: "Taiwan AICoE 研究プロジェクト", period: "次世代先端人工知能研究プログラム（2025年度）", points: ["研究課題：" + project] },
         { title: "研究助手（博士課程在籍中）", period: "2024/09 - 現在", points: ["長庚大学 研究助手", "長庚記念病院 循環器内科 非常勤研究助手"] },
         { title: "システム基盤の開発", period: "", points: ["人工知能研究センターの副センター長と共同で、Kubernetesを基盤とする教育用プラットフォームを開発しました。", "学生と教員が授業でコードを実行し、AIモデルを学習できる環境を整備しました。"] },
         { title: "工業技術研究院（ITRI）グリーンエネルギー・環境研究所 インターン", period: "2020/09 - 2021/09", points: ["現地での実験（10か月）：モーターの波形測定と信号解析、モータードライバーおよび関連電子部品の試験を行いました。", "在宅での研究支援（2か月）：海外特許の調査、英語の学術論文や日本語文献の翻訳、要点の整理と発表資料の作成を担当しました。"] }
@@ -80,7 +80,7 @@ function registerJapanese({ content, designCopy, themeCopy, sortCopy, datasetExa
       tag: "研究業績", metricLabel: "研究業績", title: "学術誌論文・学会発表・学位論文",
       summary: "研究業績を時系列でご覧いただけます。学術誌の抄録は出版社のサイトで、公開中の論文や発表資料はこのサイトで閲覧できます。",
       items: en.publications.items.map(item => {
-        const translation = translations[item.doi || item.links[0]?.href || item.venue];
+        const translation = translations[item.id];
         if (!translation) return item;
         const { label, shortLabel, ...fields } = translation;
         const links = item.links.map(link => ({ ...link, label: item.doi ? label + " · DOI: " + item.doi : label, shortLabel }));
@@ -138,6 +138,7 @@ function registerJapanese({ content, designCopy, themeCopy, sortCopy, datasetExa
     currentWorkLabel: "研究機関・プロジェクト",
     affiliations: ["長庚記念病院 循環器内科", "Taiwan AICoE 研究プロジェクト"],
     researchTitle: "研究テーマ",
+    exploreResearch: "研究の歩みを見る →",
     datasetDisclaimer: "脳MRIと心エコー画像は、公開データセットからそれぞれ1症例を選んだものです。画像の種類を紹介するためのもので、本人が収集した画像やモデルの予測結果ではありません。",
     datasetSourcesTitle: "公開画像の出典・処理方法・ライセンス", sourceLinks: "データの出典", sourceCitation: "引用情報", provenanceLink: "出典と処理の詳細",
     selectedTitle: "主な研究業績", allPublications: "すべての研究業績 ↗", readWork: "資料を読む ↗", viewWork: "詳細を見る ↗",
